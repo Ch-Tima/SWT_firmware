@@ -20,7 +20,7 @@
 
 //LCD
 static uint8_t currentScreen = MAIN_VIEW;
-static uint8_t is_lcd_led_on = 1;
+static uint8_t is_lcd_led_on = 0;
 
 //DATE|TIME
 static char timeStr[9];
@@ -94,6 +94,9 @@ void UI_Update(){
             if(currentScreen == UI_SET_TIME){
                 UI_Time_Init();
             }
+            else if(currentScreen == UI_SET_DATE){
+                UI_Date_Init();
+            }
         }else if(btndown_status == BUTTON_LONG){
             currentScreen = MAIN_VIEW;//GO BACK
         }
@@ -125,6 +128,7 @@ void UI_Update(){
 
 //============DRAW_BEGIN============//
     LCD_Clear();
+    
     if(currentScreen == MAIN_VIEW){
         // Draw battery information
         if(HAL_GPIO_ReadPin(CHARG_GPIO_Port, CHARG_Pin) == GPIO_PIN_SET){
@@ -137,9 +141,6 @@ void UI_Update(){
         LCD_DrawText(4, 16, timeStr, 1);//TIME
 		LCD_DrawText(16, 36, dateStr, 0);//DATE
 		LCD_DrawText(8, 48, tempC, 0);//TEMPERATURE
-
-
-        LCD_DrawChar(100, 32, 'A');
     }else if (currentScreen == MENU_VIEW){
         // Draw simple static menu
         for(uint8_t i = 0; i < (sizeof(list_menu)/sizeof(MenuItem)); i++){
@@ -150,10 +151,10 @@ void UI_Update(){
                 LCD_DrawText(4, (4*(i*3)), list_menu[i].title, 0);
             }
         }
-        LCD_DrawChar(100, 32, 'B');
     }else if(currentScreen == UI_SET_TIME){
         UI_Time_Draw(btnup_status, btndown_status);
-        LCD_DrawChar(100, 54, 't');
+    }else if(currentScreen == UI_SET_DATE){
+    	UI_Date_Draw(&btnup_status, &btndown_status);
     }
 
     

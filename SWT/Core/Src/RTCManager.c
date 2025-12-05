@@ -21,7 +21,6 @@
 
 extern RTC_HandleTypeDef hrtc;
 extern  RTC_TimeTypeDef clkTime;
-const static char *weekDays[7] = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 
 void Get_Time_Now(char *timeStr, RTC_TimeTypeDef *clkTime){
 		HAL_RTC_GetTime(&hrtc, clkTime, RTC_FORMAT_BIN);
