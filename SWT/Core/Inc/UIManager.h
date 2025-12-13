@@ -30,6 +30,7 @@
 
 //UI
 #include "UI/UI_SetTime.h"
+#include "UI/UI_SetDate.h"
 
 #define MAIN_VIEW 0xA
 #define MENU_VIEW 0xB
