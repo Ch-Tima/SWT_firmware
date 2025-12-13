@@ -29,4 +29,6 @@ void Get_Date_Now(char *dateStr, uint8_t format, RTC_DateTypeDef *clkTime);
 
 void Update_RTCTime(uint8_t h, uint8_t m, uint8_t s);
 
+void Update_RTCDate(uint8_t day, uint8_t month, uint16_t year, uint8_t weekDay);
+
 #endif /* INC_RTCMANAGER_H_ */

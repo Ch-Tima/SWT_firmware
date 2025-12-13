@@ -25,6 +25,7 @@ uint8_t y = 0; // yy
 uint8_t w = 0; // www
 
 uint8_t mod = 0; // 0 - day | 1 - month | 2 - year | 3 - week
+uint8_t *value = NULL;
 
 char dateStr[8] = {0};
 extern RTC_DateTypeDef clkDate;
@@ -34,24 +35,61 @@ void UI_Date_Init(){
     m = clkDate.Month;
     y = clkDate.Year;
     w = clkDate.WeekDay;
+    value = &d;
 }
 
-void UI_Date_BTN(const ButtonStatus_t* btnup_status, const ButtonStatus_t* btndown_status){
+void UI_Date_BTN(ButtonStatus_t btnup_status, ButtonStatus_t btndown_status){
     //SAVE
     if(btnup_status == BUTTON_HOLD){
-        //Update_RTCTime(hours, minutes, sec);
-        //LCD_DrawText(64, 48, "$Save", 0);
-        UI_SetView(MAIN_VIEW);
+        Update_RTCDate(d, m, y, w);
+        delinit();
         return;
     }
     //NOT SAVE (BACK TO MAIN)
     if(btndown_status == BUTTON_HOLD){
         UI_SetView(MAIN_VIEW);
+        delinit();
         return;
+    }
+
+    //change the scale
+    {
+        if(btnup_status == BUTTON_LONG){
+            mod = (mod+1)%4;
+        }
+        if(btndown_status == BUTTON_LONG){
+            mod = mod == 0 ? 3 : mod - 1;
+        }
+        value = (mod == 0) ? &d : (mod == 1) ? &m : (mod == 2) ? &y : &w; 
+    }
+
+    if(btnup_status == BUTTON_SHORT){
+        if(mod == 0){//day
+            (*value) > 30 ? ((*value) = 1) : ((*value)++);
+        }else if(mod == 1){//month
+            (*value) > 11 ? ((*value) = 1) : ((*value)++);
+        }else if(mod == 3){//week
+            (*value) > 5 ? ((*value) = 0) : ((*value)++);
+        }else{//year
+            (*value)++;
+        }
+    }
+
+    if(btndown_status == BUTTON_SHORT){
+        if(mod == 0){
+            (*value) < 2 ? ((*value) = 31) : ((*value)--);
+        }else if(mod == 1){
+            (*value) < 2 ? ((*value) = 12) : ((*value)--);
+        }else if(mod == 3){
+            (*value) < 1 ? ((*value) = 6) : ((*value)--);
+        }
+        else{
+            (*value)--;
+        }
     }
 }
 
-void UI_Date_Draw(const ButtonStatus_t* btnup_status, const ButtonStatus_t* btndown_status){
+void UI_Date_Draw(ButtonStatus_t btnup_status, ButtonStatus_t btndown_status){
     
     //============BUTTONS_BEGIN============//
     UI_Date_BTN(btnup_status, btndown_status);
@@ -63,12 +101,15 @@ void UI_Date_Draw(const ButtonStatus_t* btnup_status, const ButtonStatus_t* btnd
     LCD_DrawText(4, 4, "SETUP_DATE:", 0);//title
     //ddMMyy
     LCD_DrawText(4, 18, dateStr, 1);
-    {
-        const char *weekDay = weekDays[w];
-        LCD_DrawText(8, 50, weekDay, 1);
-        LCD_DrawText(54, 50, "<", 1);
+
+    LCD_DrawText(40, 40, weekDays[w], 1);
+
+    if(mod != 3){
+        LCD_DrawCharX2((10+(7*mod*6)+(mod*3)), 20, '_');
+    }else{
+        LCD_DrawText(25, 40, ">   <", 1);//4+(16*4)+20
     }
-    LCD_DrawCharX2(15*(mod*2+1)+(15*mod), 36, '^');
+    
     //============DRAW_END============//
     
 }
@@ -82,4 +123,9 @@ void update_dateStr(){
     dateStr[5] = '/';
     dateStr[6] = '0' + y/10;
     dateStr[7] = '0' + y % 10;
+}
+
+void delinit(){
+    value = NULL; //сбрасываем указатель для предотвращения висячей ссылки
+    mod = 0;
 }

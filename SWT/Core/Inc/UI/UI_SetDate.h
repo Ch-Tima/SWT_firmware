@@ -27,7 +27,7 @@
 
 
 void UI_Date_Init();
-void UI_Date_Draw(const ButtonStatus_t* btnup_status, const ButtonStatus_t* btndown_status);
+void UI_Date_Draw(ButtonStatus_t btnup_status, ButtonStatus_t btndown_status);
 
 
 #endif

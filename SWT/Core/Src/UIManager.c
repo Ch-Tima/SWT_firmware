@@ -20,7 +20,7 @@
 
 //LCD
 static uint8_t currentScreen = MAIN_VIEW;
-static uint8_t is_lcd_led_on = 0;
+static uint8_t is_lcd_led_on = 1;
 
 //DATE|TIME
 static char timeStr[9];
@@ -154,7 +154,7 @@ void UI_Update(){
     }else if(currentScreen == UI_SET_TIME){
         UI_Time_Draw(btnup_status, btndown_status);
     }else if(currentScreen == UI_SET_DATE){
-    	UI_Date_Draw(&btnup_status, &btndown_status);
+    	UI_Date_Draw(btnup_status, btndown_status);
     }
 
     
@@ -165,6 +165,9 @@ void UI_Update(){
 }
 
 void UI_SetView(uint8_t id){
+    if(currentScreen == UI_SET_DATE){
+        Get_Date_Now(dateStr, dataFormat, &clkDate);
+    }
     currentScreen = id;
 }
 

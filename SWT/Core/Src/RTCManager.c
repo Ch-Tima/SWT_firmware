@@ -20,7 +20,8 @@
 #include "RTCManager.h"
 
 extern RTC_HandleTypeDef hrtc;
-extern  RTC_TimeTypeDef clkTime;
+extern RTC_TimeTypeDef clkTime;
+extern RTC_DateTypeDef clkDate;
 
 void Get_Time_Now(char *timeStr, RTC_TimeTypeDef *clkTime){
 		HAL_RTC_GetTime(&hrtc, clkTime, RTC_FORMAT_BIN);
@@ -80,6 +81,23 @@ void Update_RTCTime(uint8_t h, uint8_t m, uint8_t s){
 	clkTime.Seconds = s;
 
 	if (HAL_RTC_SetTime(&hrtc, &clkTime, RTC_FORMAT_BIN) != HAL_OK)
+	{
+	  Error_Handler();
+	}
+}
+
+
+void Update_RTCDate(uint8_t day, uint8_t month, uint16_t year, uint8_t weekDay){
+	if(day > 31) day = 1;
+	if(month > 12) month = 1;
+	if(weekDay > 7) weekDay = 1;
+
+	clkDate.Date = day;
+	clkDate.Month = month;
+	clkDate.WeekDay = weekDay;
+	clkDate.Year = year;
+
+	if (HAL_RTC_SetDate(&hrtc, &clkDate, RTC_FORMAT_BIN) != HAL_OK)
 	{
 	  Error_Handler();
 	}
