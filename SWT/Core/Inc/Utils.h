@@ -25,5 +25,6 @@ void floatToCharArr(char *buf, float value);
 void floatToCharArrEx(char *buf, float value, char lastChar);
 void uint16ToCharArr(char *buf, uint16_t value);
 void uint16ToCharArrEx(char *buf, uint16_t value, char lastChar);
+void uint16ToHexCharArr(uint16_t value, char* output);
 
 #endif

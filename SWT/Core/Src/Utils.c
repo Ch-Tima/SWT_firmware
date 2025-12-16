@@ -46,7 +46,6 @@ void uint16ToCharArrEx(char *buf, uint16_t value, char lastChar){
 
 }
 
-
 void uint16ToCharArr(char *buf, uint16_t value){
     uint16ToCharArrEx(buf, value, '\0');
 }
@@ -80,4 +79,13 @@ void floatToCharArrEx(char *buf, float value, char lastChar){
 
     *p++ = '\0';
 
+}
+
+void uint16ToHexCharArr(uint16_t value, char* output) {
+    static const char hex_chars[] = "0123456789ABCDEF";
+    output[0] = hex_chars[(value >> 12) & 0x0F];
+    output[1] = hex_chars[(value >> 8)  & 0x0F];
+    output[2] = hex_chars[(value >> 4)  & 0x0F];
+    output[3] = hex_chars[value & 0x0F];
+    output[4] = '\0';
 }
