@@ -20,7 +20,7 @@
 #include "Utils.h"
 
 void floatToCharArr(char *buf, float value){
-    uint16ToCharArrEx(buf, value, '\0');
+    floatToCharArrEx(buf, value, '\0');
 }
 
 void uint16ToCharArrEx(char *buf, uint16_t value, char lastChar){

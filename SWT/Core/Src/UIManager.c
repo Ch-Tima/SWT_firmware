@@ -97,6 +97,9 @@ void UI_Update(){
             else if(currentScreen == UI_SET_DATE){
                 UI_Date_Init();
             }
+            else if(currentScreen == UI_INFO){
+                UI_About_Init();
+            }
         }else if(btndown_status == BUTTON_LONG){
             currentScreen = MAIN_VIEW;//GO BACK
         }
@@ -155,6 +158,8 @@ void UI_Update(){
         UI_Time_Draw(btnup_status, btndown_status);
     }else if(currentScreen == UI_SET_DATE){
     	UI_Date_Draw(btnup_status, btndown_status);
+    }else if(currentScreen == UI_INFO){
+        UI_About_Draw(btnup_status, btndown_status);
     }
 
     
