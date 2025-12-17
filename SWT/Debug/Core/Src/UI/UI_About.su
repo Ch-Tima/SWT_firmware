@@ -1,0 +1,3 @@
+../Core/Src/UI/UI_About.c:26:6:UI_About_Init	48	static
+../Core/Src/UI/UI_About.c:64:6:UI_About_BTN	16	static
+../Core/Src/UI/UI_About.c:71:6:UI_About_Draw	16	static

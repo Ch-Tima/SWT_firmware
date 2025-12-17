@@ -1,4 +1,5 @@
 ../Core/Src/UI/UI_SetDate.c:33:6:UI_Date_Init	4	static
 ../Core/Src/UI/UI_SetDate.c:41:6:UI_Date_BTN	16	static
-../Core/Src/UI/UI_SetDate.c:96:6:UI_Date_Draw	16	static
-../Core/Src/UI/UI_SetDate.c:121:6:update_dateStr	4	static
+../Core/Src/UI/UI_SetDate.c:92:6:UI_Date_Draw	16	static
+../Core/Src/UI/UI_SetDate.c:117:6:update_dateStr	4	static
+../Core/Src/UI/UI_SetDate.c:128:6:delinit	4	static
