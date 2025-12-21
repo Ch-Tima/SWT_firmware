@@ -62,6 +62,7 @@ extern RTC_DateTypeDef clkDate;
 void UI_Init(){
     Get_Time_Now(timeStr, &clkTime);
     Get_Date_Now(dateStr, dataFormat, &clkDate);
+    UI_About_Init();
 }
 
 void UI_Update(){
@@ -96,9 +97,6 @@ void UI_Update(){
             }
             else if(currentScreen == UI_SET_DATE){
                 UI_Date_Init();
-            }
-            else if(currentScreen == UI_INFO){
-                UI_About_Init();
             }
         }else if(btndown_status == BUTTON_LONG){
             currentScreen = MAIN_VIEW;//GO BACK

@@ -6,16 +6,19 @@
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
 ../Core/Src/UI/UI_About.c \
+../Core/Src/UI/UI_Calibration.c \
 ../Core/Src/UI/UI_SetDate.c \
 ../Core/Src/UI/UI_SetTime.c 
 
 OBJS += \
 ./Core/Src/UI/UI_About.o \
+./Core/Src/UI/UI_Calibration.o \
 ./Core/Src/UI/UI_SetDate.o \
 ./Core/Src/UI/UI_SetTime.o 
 
 C_DEPS += \
 ./Core/Src/UI/UI_About.d \
+./Core/Src/UI/UI_Calibration.d \
 ./Core/Src/UI/UI_SetDate.d \
 ./Core/Src/UI/UI_SetTime.d 
 
@@ -27,7 +30,7 @@ Core/Src/UI/%.o Core/Src/UI/%.su Core/Src/UI/%.cyclo: ../Core/Src/UI/%.c Core/Sr
 clean: clean-Core-2f-Src-2f-UI
 
 clean-Core-2f-Src-2f-UI:
-	-$(RM) ./Core/Src/UI/UI_About.cyclo ./Core/Src/UI/UI_About.d ./Core/Src/UI/UI_About.o ./Core/Src/UI/UI_About.su ./Core/Src/UI/UI_SetDate.cyclo ./Core/Src/UI/UI_SetDate.d ./Core/Src/UI/UI_SetDate.o ./Core/Src/UI/UI_SetDate.su ./Core/Src/UI/UI_SetTime.cyclo ./Core/Src/UI/UI_SetTime.d ./Core/Src/UI/UI_SetTime.o ./Core/Src/UI/UI_SetTime.su
+	-$(RM) ./Core/Src/UI/UI_About.cyclo ./Core/Src/UI/UI_About.d ./Core/Src/UI/UI_About.o ./Core/Src/UI/UI_About.su ./Core/Src/UI/UI_Calibration.cyclo ./Core/Src/UI/UI_Calibration.d ./Core/Src/UI/UI_Calibration.o ./Core/Src/UI/UI_Calibration.su ./Core/Src/UI/UI_SetDate.cyclo ./Core/Src/UI/UI_SetDate.d ./Core/Src/UI/UI_SetDate.o ./Core/Src/UI/UI_SetDate.su ./Core/Src/UI/UI_SetTime.cyclo ./Core/Src/UI/UI_SetTime.d ./Core/Src/UI/UI_SetTime.o ./Core/Src/UI/UI_SetTime.su
 
 .PHONY: clean-Core-2f-Src-2f-UI
 

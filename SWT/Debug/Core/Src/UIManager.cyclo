@@ -1,5 +1,5 @@
 ../Core/Src/UIManager.c:62:6:UI_Init	1
-../Core/Src/UIManager.c:67:6:UI_Update	26
-../Core/Src/UIManager.c:172:6:UI_SetView	2
-../Core/Src/UIManager.c:183:6:UI_UpdateDataFromRTC	4
-../Core/Src/UIManager.c:193:6:UI_UpdateDataFromADC	1
+../Core/Src/UIManager.c:68:6:UI_Update	25
+../Core/Src/UIManager.c:170:6:UI_SetView	2
+../Core/Src/UIManager.c:181:6:UI_UpdateDataFromRTC	4
+../Core/Src/UIManager.c:191:6:UI_UpdateDataFromADC	1

@@ -139,6 +139,7 @@ int main(void)
   // Copyright (C) 2025 Ch-Tima
   HAL_ADCEx_Calibration_Start(&hadc1);//калебровка
   LCD_Init();
+  Battery_Init();
   UI_Init();
   /* USER CODE END 2 */
 

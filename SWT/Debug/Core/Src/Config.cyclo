@@ -1,0 +1,3 @@
+../Core/Src/Config.c:21:6:loadBattery	1
+../Core/Src/Config.c:28:6:saveBattery	3
+../Core/Src/Config.c:52:9:batteryFlashIsEmpty	3

@@ -45,8 +45,16 @@ _Min_Stack_Size = 0x400; /* required amount of stack */
 MEMORY
 {
   RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 10K
-  FLASH    (rx)    : ORIGIN = 0x8000000,   LENGTH = 32K
+  FLASH    (rx)    : ORIGIN = 0x8000000,   LENGTH = 32K - 2K /* 30K CODE */
 }
+/*
+32768 байт = 0x8000 (32K = 2^15 = 0x8000)
+30720 / 16 = 1920
+1920 в hex = 0x780
+0x780 × 0x10 = 0x7800
+
+kb_to_hex >> kb * 1024 || hex_to_kb >> hex / 1024;
+*/
 
 /* Sections */
 SECTIONS

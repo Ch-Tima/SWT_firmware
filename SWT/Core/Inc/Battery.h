@@ -28,6 +28,8 @@
 #define DIVIDER_RATIO 2.0f
 #define ADC_MAX 4095.0f
 
+void Battery_Init();
+
 float getVBat(uint16_t adc_value);
 
 float getBatteryLevel(float vbat);

@@ -1,2 +1,3 @@
-../Core/Src/Battery.c:21:7:getVBat	1
-../Core/Src/Battery.c:25:7:getBatteryLevel	2
+../Core/Src/Battery.c:26:6:Battery_Init	3
+../Core/Src/Battery.c:46:7:getVBat	1
+../Core/Src/Battery.c:50:7:getBatteryLevel	1
